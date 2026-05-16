@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Layali Haven</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #fdf9f5;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #2d1b12, #8b5e3c);
+      color: white;
+      padding: 20px 8%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 28px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #ffd7a0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: bold;
+      color: #2d1b12;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffd7a0;
+    }
+
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+      url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=1200&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      color: white;
+    }
+
+    .hero-content h2 {
+      font-size: 50px;
+      margin-bottom: 20px;
+    }
+
+    .hero-content p {
+      max-width: 700px;
+      margin: auto;
+      margin-bottom: 25px;
+      font-size: 18px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 25px;
+      background: #d9a066;
+      color: white;
+      border-radius: 30px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #b57b43;
+    }
+
+    section {
+      padding: 70px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 36px;
+      color: #5c3a21;
+      margin-bottom: 10px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .hero-content,
+    .card,
+    .service-box,
+    .about img,
+    .section-title {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.9s ease forwards;
+    }
+
+    .hero-content {
+      animation-delay: 0.2s;
+    }
+
+    .card {
+      animation-delay: 0.25s;
+    }
+
+    .service-box {
+      animation-delay: 0.25s;
+    }
+
+    .about img {
+      animation-delay: 0.2s;
+    }
+
+    .section-title {
+      animation-delay: 0.15s;
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .card-content h3 {
+      margin-bottom: 10px;
+      color: #5c3a21;
+    }
+
+    .services {
+      background: #fff4e8;
+    }
+
+    .service-box {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.08);
+    }
+
+    .service-box img {
+      width: 100%;
+      max-height: 180px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 18px;
+    }
+
+    .service-box h3 {
+      margin: 15px 0;
+      color: #5c3a21;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about img {
+      width: 100%;
+      border-radius: 20px;
+    }
+
+    .contact-form {
+      max-width: 700px;
+      margin: auto;
+      display: grid;
+      gap: 15px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+
+    .contact-form button {
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    footer {
+      background: #2d1b12;
+      color: white;
+      text-align: center;
+      padding: 24px 20px;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      color: #ffde59;
+      text-decoration: none;
+      transition: color 0.3s ease, background 0.3s ease;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 222, 89, 0.5);
+      background: rgba(255, 222, 89, 0.12);
+    }
+
+    .social-links a:hover {
+      color: #fff;
+      background: rgba(255, 222, 89, 0.25);
+    }
+
+    .social-links i {
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+      line-height: 20px;
+      display: inline-block;
+    }
+
+    footer p {
+      margin: 0;
+    }
+
+    .popup {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: rgba(255, 255, 255, 0.98);
+      color: #2d1b12;
+      padding: 18px 24px;
+      border-radius: 18px;
+      display: none;
+      animation: fadeIn 0.5s ease;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.16);
+      border: 1px solid rgba(45, 27, 18, 0.12);
+      min-width: 240px;
+      text-align: center;
+      z-index: 1001;
+      font-weight: 600;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media(max-width: 768px) {
+      header {
+        padding: 16px 6%;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 30px 6%;
+      }
+
+      .hero-content h2 {
+        font-size: 32px;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        gap: 12px;
+        font-size: 14px;
+        justify-content: center;
+      }
+
+      .about,
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .about {
+        gap: 30px;
+      }
+    }
+
+    @media(max-width: 480px) {
+      header h1 {
+        font-size: 22px;
+      }
+
+      .hero-content h2 {
+        font-size: 28px;
+      }
+
+      .hero-content p,
+      .card-content p,
+      .service-box p {
+        font-size: 15px;
+      }
+
+      .section {
+        padding: 50px 5%;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div style="display: flex; align-items: center; gap: 15px;">
+      <div class="logo">LH</div>
+      <h1>Layali Haven</h1>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h2>Beauty, Creativity & Innovation</h2>
+      <p>
+        Welcome to Layali Haven your destination for premium hair oil,
+        elegant gypsum products, graphic design services, and modern IT solutions.
+      </p>
+      <a href="#products" class="btn">Explore More</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-title">
+      <h2>About Layali Haven</h2>
+    </div>
+
+    <div class="about">
+      <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1200&auto=format&fit=crop" alt="About Layali Haven">
+
+      <div>
+        <h3 style="margin-bottom: 15px; color: #5c3a21; font-size: 28px;">
+          Inspired by Elegance & Innovation
+        </h3>
+
+        <p>
+          Layali Haven combines creativity, beauty, and technology into one brand.
+          We aim to provide quality products and professional services that bring value,
+          style, and innovation to everyday life.
+        </p>
+
+        <br>
+
+        <p>
+          From nourishing hair care to elegant gypsum creations and modern digital services,
+          Layali Haven is built to inspire confidence and creativity.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="products">
+    <div class="section-title">
+      <h2>Our Products</h2>
+      <p>Natural beauty products and stylish handcrafted creations.</p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <img src="oil.jpeg" alt="Hair Oil" width="70px" height="90px">
+        <div class="card-content">
+          <h3>Natural Hair Oil</h3>
+          <p>
+            Our nourishing hair oil helps moisturize hair, reduce breakage,
+            support healthy scalp care, and add natural shine.
+          </p>
+          <a href="#hair-care" class="btn">View Hair Care</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1517705008128-361805f42e86?q=80&w=1200&auto=format&fit=crop" alt="Gypsum Products">
+        <div class="card-content">
+          <h3>Gypsum Decor</h3>
+          <p>
+            Beautiful gypsum products including incense burner sets,
+            decorative pieces, and elegant home accessories.
+          </p>
+          <a href="#gypsum" class="btn">View Gypsum</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1496171367470-9ed9a91ea931?q=80&w=1200&auto=format&fit=crop" alt="Technology">
+        <div class="card-content">
+          <h3>Digital Solutions</h3>
+          <p>
+            Creative digital services designed to help businesses grow online
+            through technology and branding.
+          </p>
+          <a href="#frontend" class="btn">View Frontend</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hair-care">
+    <div class="section-title">
+      <h2>Hair Care & Hair Oil</h2>
+      <p>More hair products, hair care tips, and styling ideas.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=1200&auto=format&fit=crop" alt="Hair Nourishment">
+        <div class="card-content">
+          <h3>Hair Nourishment</h3>
+          <p>
+            Discover more natural hair oils, scalp treatments, and routines for stronger, shinier hair.
+          </p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1200&auto=format&fit=crop" alt="Hair Care Tips">
+        <div class="card-content">
+          <h3>Hair Care Tips</h3>
+          <p>
+            Learn how to care for dry, damaged, or curly hair with simple everyday practices.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gypsum">
+    <div class="section-title">
+      <h2>Gypsum Decor & Uses</h2>
+      <p>More gypsum products, design ideas, and ways to style your space.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200&auto=format&fit=crop" alt="Gypsum Decor">
+        <div class="card-content">
+          <h3>Gypsum Home Accents</h3>
+          <p>
+            Explore gypsum wall art, decorative trays, and small sculptural pieces for modern interiors.
+          </p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?q=80&w=1200&auto=format&fit=crop" alt="Gypsum Planter">
+        <div class="card-content">
+          <h3>Creative Gypsum Uses</h3>
+          <p>
+            Find ideas for gypsum planters, candle holders, and elegant gift pieces.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="frontend">
+    <div class="section-title">
+      <h2>Frontend & Digital Design</h2>
+      <p>More frontend work, web design ideas, and digital branding resources.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?q=80&w=1200&auto=format&fit=crop" alt="Web Design">
+        <div class="card-content">
+          <h3>Web Design</h3>
+          <p>
+            Discover user-friendly interfaces, responsive design, and polished visuals for modern brands.
+          </p>
+          <a href="https://port6899.netlify.app/" class="btn">View Portfolio</a>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=1200&auto=format&fit=crop" alt="Digital Services">
+        <div class="card-content">
+          <h3>Digital Services</h3>
+          <p>
+            Learn about website builds, branding, and online solutions that help businesses stand out.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="section-title">
+      <h2>Our Services</h2>
+      <p>Professional services tailored for modern businesses.</p>
+    </div>
+
+    <div class="cards">
+      <div class="service-box">
+        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1200&auto=format&fit=crop" alt="Business Cards">
+        <h3>Graphic Design</h3>
+        <p>
+          Posters, logos, business cards, social media designs,
+          and creative branding materials.
+        </p>
+      </div>
+
+      <div class="service-box">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop" alt="Website Development">
+        <h3>Website Development</h3>
+        <p>
+          Modern responsive websites using HTML, CSS, JavaScript,
+          and React technologies.
+        </p>
+      </div>
+
+      <div class="service-box">
+        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1200&auto=format&fit=crop" alt="IT Solutions">
+        <h3>IT Support</h3>
+        <p>
+          Basic IT solutions, digital assistance,
+          and technology consultation services.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-title">
+      <h2>Contact Us</h2>
+      <p>Send us a message and we will get back to you.</p>
+    </div>
+
+    <form class="contact-form" id="contactForm">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="6" placeholder="Your Message" required></textarea>
+
+      <button class="btn" type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <p>© 2026 Layali Haven | All Rights Reserved</p>
+      <div class="social-links">
+        <a href="https://www.linkedin.com/in/bahja-abdiqadir" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+          <i class="fab fa-linkedin" aria-hidden="true"></i>
+        </a>
+        <a href="https://www.facebook.com/bahja.awmagan" target="_blank" rel="noopener noreferrer" aria-label="Facebook profile">
+          <i class="fab fa-facebook-f" aria-hidden="true"></i>
+        </a>
+        <a href="https://www.tiktok.com/@Layali.Haven" target="_blank" rel="noopener noreferrer" aria-label="TikTok profile">
+          <i class="fab fa-tiktok" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="popup" id="popup">
+    Message sent successfully!
+  </div>
+
+  <script>
+    const form = document.getElementById('contactForm');
+    const popup = document.getElementById('popup');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      popup.style.display = 'flex';
+
+      setTimeout(() => {
+        popup.style.display = 'none';
+      }, 3000);
+
+      form.reset();
+    });
+
+    // Smooth scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
